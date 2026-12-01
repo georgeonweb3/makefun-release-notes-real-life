@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release Notes From Real Life — entry writer (C' kettle line).
+"""Release Notes From Real Life — entry writer (round-2 nap line).
 
 Writes the single entry line to entry.txt in the grader output dir.
 Spec: one line, 1-160 chars, UTF-8, deterministic, no network.
@@ -8,8 +8,8 @@ Spec: one line, 1-160 chars, UTF-8, deterministic, no network.
 import os
 
 ENTRY_LINE = (
-    "v2.7.0 — Kettle boiled 3 times, tea made 0. "
-    "Won't fix: at 8:47 a.m. the empty mug just watched me boil it a 4th time."
+    "v0.8.9 — Regression: 'quick nap' at 4 p.m. "
+    "Woke at 9 p.m. in tomorrow's clothes."
 )
 
 MIN_CHARS = 1
@@ -26,7 +26,7 @@ def validate(line: str) -> None:
     if not (MIN_CHARS <= len(line) <= MAX_CHARS):
         raise ValueError(f"entry length {len(line)} outside {MIN_CHARS}-{MAX_CHARS}")
     # Anchor guard: the line's concrete beats must survive any future edit.
-    for anchor in ("Kettle boiled 3 times", "8:47 a.m.", "Won't fix", "4th time"):
+    for anchor in ("'quick nap' at 4 p.m.", "Woke at 9 p.m.", "Regression", "tomorrow's clothes"):
         if anchor not in line:
             raise ValueError(f"entry lost required anchor: {anchor!r}")
 
