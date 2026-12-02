@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Release Notes From Real Life — entry writer (round-2 nap line).
+"""Release Notes From Real Life — entry writer (round-3 cowardice line).
 
 Writes the single entry line to entry.txt in the grader output dir.
 Spec: one line, 1-160 chars, UTF-8, deterministic, no network.
+
+Round-3 rebuild: the round-2 nap line ranked 1259/2750 in a crowded
+sleep cluster. This line won a blind tournament against our proven
+round-1 kettle line (248/1893) and the round-2 board lines above us:
+one scene, one joke, the punch is the final word.
 """
 
 import os
 
 ENTRY_LINE = (
-    "v0.8.9 — Regression: 'quick nap' at 4 p.m. "
-    "Woke at 9 p.m. in tomorrow's clothes."
+    "v3.2.1 — Fixed: replied 'haha' to a 3-paragraph text. "
+    "Root cause: cowardice."
 )
 
 MIN_CHARS = 1
@@ -26,7 +31,7 @@ def validate(line: str) -> None:
     if not (MIN_CHARS <= len(line) <= MAX_CHARS):
         raise ValueError(f"entry length {len(line)} outside {MIN_CHARS}-{MAX_CHARS}")
     # Anchor guard: the line's concrete beats must survive any future edit.
-    for anchor in ("'quick nap' at 4 p.m.", "Woke at 9 p.m.", "Regression", "tomorrow's clothes"):
+    for anchor in ("replied 'haha'", "3-paragraph text", "Root cause: cowardice"):
         if anchor not in line:
             raise ValueError(f"entry lost required anchor: {anchor!r}")
 
